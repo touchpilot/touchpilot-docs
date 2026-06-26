@@ -1,0 +1,133 @@
+site_name: TouchPilot
+site_description: Local-first Android AI agent runtime for safe, observable phone control.
+site_url: https://touchpilot.dev/
+repo_url: https://github.com/touchpilot/touchpilot
+repo_name: touchpilot/touchpilot
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+    view: material/eye
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/touchpilot/touchpilot
+      name: TouchPilot on GitHub
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/TvXwsNbx
+      name: TouchPilot Discord
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.caret
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Install: install.md
+  - Safety: safety.md
+  - Vision: internal/VISION.md
+  - Bundled Skills:
+      - Overview: skills/index.md
+      - browser: skills/bundled/browser.md
+      - settings: skills/bundled/settings.md
+      - messages: skills/bundled/messages.md
+      - app-launch: skills/bundled/app-launch.md
+      - device-help: skills/bundled/device-help.md
+      - wifi: skills/bundled/wifi.md
+      - media-volume: skills/bundled/media-volume.md
+      - launcher: skills/bundled/launcher.md
+      - clipboard: skills/bundled/clipboard.md
+      - share: skills/bundled/share.md
+      - Authoring guide: SKILLS.md
+  - Architecture:
+      - Overview: ARCHITECTURE.md
+      - Code Structure: CODE_STRUCTURE.md
+      - Workflows: WORKFLOWS.md
+      - Tool Spec: TOOL_SPEC.md
+      - Local Inference: LOCAL_INFERENCE.md
+      - MCP: MCP.md
+      - OCR Fallback: OCR_FALLBACK.md
+  - Validation:
+      - Live Testing: LIVE_TESTING.md
+      - Offline M2: OFFLINE_VALIDATION_M2.md
+      - Offline M3: OFFLINE_VALIDATION_M3.md
+      - Offline M4: OFFLINE_VALIDATION_M4.md
+  - Roadmap: ROADMAP.md
+  - References: REFERENCES.md
+  - Contributing:
+      - Guide: internal/CONTRIBUTING.md
+      - Security: internal/SECURITY.md
+      - License: internal/LICENSE

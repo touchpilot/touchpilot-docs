@@ -1,0 +1,74 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout touchpilot-docs
+        uses: actions/checkout@v4
+        with:
+          path: touchpilot-docs
+
+      - name: Checkout touchpilot product repo
+        uses: actions/checkout@v4
+        with:
+          repository: touchpilot/touchpilot
+          ref: main
+          path: touchpilot
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: touchpilot-docs/requirements-docs.txt
+
+      - name: Install dependencies
+        working-directory: touchpilot-docs
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-docs.txt
+
+      - name: Stage external docs files
+        working-directory: touchpilot-docs
+        env:
+          TOUCHPILOT_REPO_DIR: ${{ github.workspace }}/touchpilot
+        run: python -m hooks.build_assets
+
+      - name: Build site (strict)
+        working-directory: touchpilot-docs
+        run: mkdocs build --strict
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: touchpilot-docs/site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
